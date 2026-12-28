@@ -22,18 +22,18 @@ ls -l
 source oaienv
 cd cmake_targets
 ./build_oai -c -C -I --ninja
-./build_oai -c -C --gNB --nrUE -w SIMU --build-lib all --ninja
+./build_oai -c -C --gNB --nrUE -w SIMU --build-lib telnetsrv --ninja
 
 # watch oai-amf logs for gNB and UE connection
 sudo docker logs -f oai-amf
 
 # start gNB
 cd /opt/openairinterface5g/cmake_targets
-sudo RFSIMULATOR=server ./ran_build/build/nr-softmodem -O /local/repository/etc/gnb.conf -d --sa --rfsim
+sudo RFSIMULATOR=server ./ran_build/build/nr-softmodem -O /local/repository/etc/gnb.conf -d --rfsim
 
 # start nrUE
 cd /opt/openairinterface5g/cmake_targets
-sudo RFSIMULATOR=127.0.0.1 ./ran_build/build/nr-uesoftmodem -O /local/repository/etc/ue.conf -r 106 -C 3619200000 -d --sa --nokrnmod --numerology 1 --band 78 --rfsim --rfsimulator.options chanmod --telnetsrv
+sudo RFSIMULATOR=127.0.0.1 ./ran_build/build/nr-uesoftmodem -O /local/repository/etc/ue.conf -r 106 -C 3619200000 -d --numerology 1 --band 78 --rfsim --rfsimulator.options chanmod --telnetsrv
 
 # ping oai-ext-dn from UE
 ping -I oaitun_ue1 192.168.70.135

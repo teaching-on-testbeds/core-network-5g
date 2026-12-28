@@ -4,9 +4,9 @@ export DISPLAY=:1
 
 sudo killall nr-uesoftmodem nr-softmodem iperf3 || true
 
-nohup xterm -e bash -c "cd /opt/openairinterface5g/cmake_targets; sudo RFSIMULATOR=server ./ran_build/build/nr-softmodem --rfsim --sa -O /local/repository/etc/gnb.conf -d" &
+nohup xterm -e bash -c "cd /opt/openairinterface5g/cmake_targets; sudo RFSIMULATOR=server ./ran_build/build/nr-softmodem --rfsim -O /local/repository/etc/gnb.conf -d" &
 sleep 5
-nohup xterm -e bash -c "cd /opt/openairinterface5g/cmake_targets; sudo RFSIMULATOR=127.0.0.1 ./ran_build/build/nr-uesoftmodem -r 106 --numerology 1 --band 78 -C 3619200000 --rfsim --rfsimulator.options chanmod --telnetsrv --sa --nokrnmod -O /local/repository/etc/ue.conf -d" &
+nohup xterm -e bash -c "cd /opt/openairinterface5g/cmake_targets; sudo RFSIMULATOR=127.0.0.1 ./ran_build/build/nr-uesoftmodem -r 106 --numerology 1 --band 78 -C 3619200000 --rfsim --rfsimulator.options chanmod --telnetsrv -O /local/repository/etc/ue.conf -d" &
 sleep 15
 nohup xterm -e bash -c "iperf3 -s" &
 sleep 1
