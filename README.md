@@ -12,7 +12,7 @@ Materials for two experiments on a single server, on POWDER or Chameleon:
 Both testbeds use a disk image with Ubuntu 24.04, the OpenAirInterface core network v2.2.1, and the OpenAirInterface RAN v2.4.0.
 
 1. Bring up a server:
-   * POWDER: instantiate this profile on a `d430`, with the disk image parameter set to `UBUNTU24-04-STD`.
+   * POWDER: instantiate this profile on a `d430`, with the disk image parameter set to `UBUNTU24-64-STD`.
    * Chameleon: launch a `compute_skylake` server with `CC-Ubuntu24.04`. Then run `sudo git clone https://github.com/teaching-on-testbeds/core-network-5g /local/repository`.
 2. Run `bash /local/repository/setup/setup.sh`.
 3. Run `/local/repository/setup/test.sh`. It runs the steps in both experiments and should print `0 failed`.

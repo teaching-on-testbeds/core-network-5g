@@ -40,11 +40,11 @@ pc.defineParameter("phystype",  "Optional hardware type",
                    portal.ParameterType.STRING, "d430",
                    longDescription="Specify hardware type (d430 or d820)")
 
-# The default image was made by running setup/setup.sh on UBUNTU24-04-STD.
+# The default image was made by running setup/setup.sh on UBUNTU24-64-STD.
 pc.defineParameter("image", "Disk image",
                    portal.ParameterType.IMAGE,
-                   "urn:publicid:IDN+emulab.net+image+mww2023:oai-cn5g-rfsim-v2",
-                   longDescription="To make a new image, use urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU24-04-STD and run /local/repository/setup/setup.sh",
+                   "urn:publicid:IDN+emulab.net+image+nyunetworks:oai-cn5g-rfsim-v2",
+                   longDescription="To make a new image, use urn:publicid:IDN+emulab.net+image+emulab-ops//UBUNTU24-64-STD and run /local/repository/setup/setup.sh",
                    advanced=True)
 
 # Retrieve the values the user specifies during instantiation.
